@@ -41,4 +41,22 @@ describe('summarize', () => {
     expect(summary.avgResponseMs).toBe(0);
     expect(summary.perAssessment.every((item) => item.attempts === 0)).toBe(true);
   });
+
+  it('tracks dot recall accuracy separately from interleaved task accuracy', () => {
+    const plan = buildPlan('dots', true);
+    const records: AttemptRecord[] = [
+      { assessment: 'dots', kind: 'attention', round: 1, level: 1, correct: true, responseMs: 1200 },
+      { assessment: 'dots', kind: 'attention', round: 1, level: 1, correct: false, responseMs: 1800 },
+      { assessment: 'dots', kind: 'primary', round: 1, level: 1, correct: true, responseMs: 8000 },
+      { assessment: 'dots', kind: 'primary', round: 1, level: 2, correct: false, responseMs: 6000 },
+    ];
+    const summary = summarize(records, plan, 30_000);
+    const dots = summary.perAssessment[0];
+
+    expect(summary.attempts).toBe(2);
+    expect(summary.accuracy).toBe(0.5);
+    expect(dots.attentionAttempts).toBe(2);
+    expect(dots.attentionCorrect).toBe(1);
+    expect(dots.avgResponseMs).toBe(7000);
+  });
 });

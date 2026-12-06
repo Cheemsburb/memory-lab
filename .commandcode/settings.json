@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Shell(node --version)"
+      "Shell(node --version)",
+      "Shell(npm:*)",
+      "Shell(npm run typecheck 2>&1; if ($?) { npm test })",
+      "Shell(agent-browser:*)"
     ],
     "deny": [],
     "defaultMode": "default"

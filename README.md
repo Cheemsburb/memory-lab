@@ -7,8 +7,9 @@ assessment formats:
    its target, respecting order of operations.
 2. **Tube Branches** — pick the permutation branch that turns the top row of
    four symbols into the shown bottom row (single and chained stages).
-3. **Dot Recall** — remember dot positions across interleaved attention checks
-   over three timed rounds.
+3. **Dot Recall** — remember highlighted dots on a scattered field across three
+   rounds of interleaved visual checks (mirror symmetry, rotation vs mirror,
+   add/subtract).
 
 Practice any assessment on its own or run a full ~24-minute mock session
 (6 min + 6 min + 3 × 4 min). A quick-practice mode shortens everything to about
@@ -47,8 +48,10 @@ mulberry32 PRNG (`src/lib/rng.ts`):
   every valid digit combination is accepted.
 - `generateTubePuzzle` composes one or two permutations, keeps the true answer,
   and adds two distractors that produce genuinely different outputs.
-- `generateDotTrial` places unique dots and pairs each with an interleaved
-  true/false attention task.
+- `generateDotTrial` scatters dots across a continuous field using rejection
+  sampling with a minimum centre-to-centre distance and edge padding, so dots
+  never overlap or clip. Each trial alternates 2–5 dot presentations with the
+  round's visual check (mirror symmetry, rotation vs mirrored, add/subtract).
 
 The test suite asserts these invariants across many levels and seeds
 (`src/lib/*.test.ts`).

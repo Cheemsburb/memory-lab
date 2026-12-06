@@ -60,18 +60,21 @@ export const ASSESSMENT_BRIEFS: Record<SessionMode, AssessmentBrief> = {
   },
   dots: {
     title: 'Dot Recall',
-    tagline: 'Remember dot positions while answering attention checks.',
+    tagline: 'Remember highlighted dots across interleaved visual checks.',
     objective:
-      'Dots flash on a grid one at a time, separated by short attention tasks. Afterwards, recall where the dots appeared.',
+      'A scattered field of dots is shown. One dot lights up at a time, separated by a fast visual check. After the last step, click every dot that was highlighted.',
     howToPlay: [
-      'Watch each dot flash, then answer the quick check that follows it.',
-      'Round 1 asks for the dots as a set; later rounds ask for them in order.',
-      'Select the holes on the grid, then press Lock answer to submit the recall.',
-      'Three rounds total — grids and dot counts grow each round.',
+      'Watch the highlighted dot, then answer the visual check that follows it.',
+      'Steps alternate 2–5 times per trial; each round uses a different check (mirror, rotation, add/subtract).',
+      'When the recall prompt appears, click every dot that lit up, then submit — extra or missing dots count as errors.',
+      'Three rounds total, each opening with a worked example of its rule. Answers lock on submit.',
     ],
     example: {
-      caption: '3 dots on a 3×3 grid',
-      lines: ['Dot on hole 2, check, dot on hole 6, check, dot on hole 9', 'Recall (set): 2, 6, 9'],
+      caption: 'Round 1 · Mirror symmetry check',
+      lines: [
+        'Two patterns either side of a dashed axis — is B the exact reflection of A?',
+        'Recall: click the dots that were highlighted this trial',
+      ],
     },
   },
 };
